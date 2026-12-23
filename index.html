@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Рассчитайте ежемесячный платёж, наценку и первоначальный взнос по исламской рассрочке LIMS FIN. Посмотрите график платежей и сохраните его в PDF.">
+<title>LIMS FIN — Калькулятор исламской рассрочки</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sections.css">
+<script defer src="bg-arc.js"></script><script defer src="hero.js"></script><script defer src="math.js"></script><script defer src="app.js"></script><script defer src="sections.js"></script>
+</head>
+<body id="top">
+<canvas id="pixel-arc-bg" aria-hidden="true"></canvas>
+<a class="skip" href="#calculator">Перейти к расчёту</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6.7h8M8 11h.2M12 11h.2M16 11h.2M8 14.5h.2M12 14.5h.2M16 14.5V18M8 18h.2M12 18h.2"/></symbol>
+<symbol id="package" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.5 7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5M12 7.6v.1"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5a2 2 0 0 0-2-2H5.4A2.4 2.4 0 0 0 3 5.4v8.1a2 2 0 0 0 2 2"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M18 11.5h.1"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2.2 5.1-2.1 2.3a15 15 0 0 0 5.5 5.5l2.3-2.1L21 16v3q0 2-2 2A18 18 0 0 1 3 5q0-2 2-2Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 16.4A9.1 9.1 0 1 1 7.7 20L3 21z"/><use href="#phone" transform="translate(5.5 5.5) scale(.54)"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.25"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 21V3h10l4 4v14zM9 10h6M9 14h6M9 17h3"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+ <a href="#top" class="brand"><img src="mark.svg" alt="" width="42" height="42">LIMS FIN</a>
+ <a class="quick" href="#monthly"><span>Платёж в месяц</span><strong id="quick-value">10 000 ₽</strong></a>
+ <nav id="navigation" aria-label="Основная навигация">
+ <a href="#calculator">Калькулятор</a><a href="#structure">Состав расчёта</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a>
+ </nav>
+ <div class="utilities">
+ <button class="round" id="motion" aria-label="Приостановить анимации" title="Приостановить анимации"><svg viewBox="0 0 24 24" class="pause"><path d="M9 6v12m6-12v12" stroke-width="2.8"/></svg><svg viewBox="0 0 24 24" class="play"><path d="M7 5v14l11-7z" fill="currentColor"/></svg></button>
+ <a href="#calculator" class="btn primary short-calc">Рассчитать</a>
+ <a class="btn login" href="https://lims-fin.netlify.app/login" target="_blank" rel="noopener"><svg><use href="#user"/></svg>Войти</a>
+ <button class="round" id="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+ </div>
+ </div>
+ <div class="reading" aria-hidden="true"><i></i></div>
+</header>
+<main>
+<div class="opening">
+<section class="hero">
+ <div class="rays" aria-hidden="true"></div>
+ <div class="wrap intro">
+ <div class="display-name" aria-hidden="true"><i></i></div>
+ <div class="headline">
+ <h1>Исламская<br>рассрочка</h1>
+ <p>Ваша покупка. Понятный<br> график платежей.</p>
+ <a class="btn primary hero-btn" href="#calculator"><svg><use href="#calc"/></svg>Рассчитать платёж</a>
+ </div>
+ <div class="art" aria-hidden="true">
+ <div class="orbit"><i></i><b></b></div>
+ <div class="crescent"><img src="moon.webp" alt="" fetchpriority="high" class="moon"></div>
+ <div class="gem"><img src="star.webp" alt="" class="star" fetchpriority="high"></div>
+ </div>
+ </div>
+</section>
+<section id="calculator" class="block">
+ <div class="rim" aria-hidden="true"><i></i><i></i></div>
+ <div class="wrap grid">
+ <div class="settings">
+ <div class="row heading"><h2>Калькулятор</h2><button class="text-btn" id="reset"><svg><use href="#restart"/></svg>Сбросить</button></div>
+ <p class="calc-copy">Рассчитайте предварительный взнос, срок и ежемесячный платёж. Посмотрите, из чего складывается итоговая сумма.</p>
+ <div class="row product"><label for="product">Тип товара</label>
+ <div class="select"><svg><use href="#package"/></svg><select id="product">
+ <option value="">Не выбран</option><option>Смартфон</option><option>Компьютер</option><option>Бытовая техника</option><option>Электроника</option><option>Мебель</option><option>Автомобиль</option><option>Потребительские товары</option><option>Другое</option>
+ </select><svg><use href="#down"/></svg></div></div>
+ <div class="field">
+ <div class="row"><div class="label"><label for="cost">Стоимость товара</label>
+ <button id="help" class="text-btn" aria-expanded="false" aria-label="О стоимости товара" aria-controls="hint"><svg><use href="#info"/></svg></button>
+ <div id="hint" hidden>Сумма, за которую компания приобретает товар. Для примера можно выбрать от 10 000 до 3 000 000 ₽.</div></div>
+ <div class="number"><input id="cost" inputmode="decimal" autocomplete="off" maxlength="20" aria-describedby="cost-err" value="100 000"><span>₽</span></div></div>
+ <input type="range" min="10000" max="3000000" step="1000" value="100000" id="cost-range" aria-label="Стоимость товара, ползунок">
+ <div class="row limits"><span>10 000 ₽</span><span>3 000 000 ₽</span></div><p class="error" id="cost-err"></p>
+ </div>
+ <div class="field">
+ <div class="row"><div class="label"><label for="deposit">Первоначальный взнос</label>
+ <div class="units" role="group" aria-label="Единицы взноса"><button aria-label="В рублях" id="rub" aria-pressed="true">₽</button><button aria-label="В процентах" id="percent" aria-pressed="false">%</button></div></div>
+ <div class="number"><input id="deposit" inputmode="decimal" autocomplete="off" maxlength="20" aria-describedby="deposit-err percent-help" value="25 000"><span id="unit">₽</span></div></div>
+ <input type="range" min="0" max="10000000" step="1" value="2500000" id="deposit-range" aria-label="Первоначальный взнос, ползунок">
+ <div class="row limits"><span id="min-deposit">0 ₽</span><span id="max-deposit">100 000 ₽</span></div>
+ <p id="percent-help" hidden></p><p class="error" id="deposit-err"></p>
+ </div>
+ <div class="field">
+ <div class="row"><label for="months">Срок рассрочки</label><button class="text-btn accent" id="edit" aria-label="Изменить срок вручную"><span id="duration">1 год</span><svg><use href="#pencil"/></svg></button>
+ <div id="manual" hidden><input id="months" inputmode="numeric" maxlength="3" aria-describedby="months-err"> мес.</div></div>
+ <div id="terms" role="group" aria-label="Срок в месяцах"></div><p class="error" id="months-err"></p>
+ </div>
+ </div>
+ <aside class="results" aria-label="Результат расчёта">
+ <div class="row"><p>Ежемесячный платёж</p>
+ <div class="tools"><button class="round" data-copy title="Скопировать расчёт" aria-label="Скопировать расчёт"><svg><use href="#copy"/></svg></button><button class="round" data-print title="Печать / сохранить в PDF" aria-label="Печать / сохранить в PDF"><svg><use href="#printer"/></svg></button></div></div>
+ <strong class="total" id="monthly" aria-live="polite">10 000 ₽</strong>
+ <p id="invalid" hidden>Исправьте значения в полях, чтобы увидеть расчёт.</p>
+ <div id="valid">
+ <div class="row pricing"><span>Цена продажи <b data-value="sale"></b></span><button class="text-btn accent" id="expand" aria-controls="details" aria-expanded="false">Детали расчёта<svg><use href="#down"/></svg></button></div>
+ <dl id="details" hidden></dl>
+ <div class="row minor" id="count"></div>
+ <div class="split"><div id="fraction"></div></div>
+ <div class="row legend"><span>Взнос <b data-value="deposit"></b></span><span>Остаток <b data-value="remaining"></b></span></div>
+ <button class="btn primary wide" id="view"><svg><use href="#calendar"/></svg>Показать график</button>
+ <p class="demo"><svg><use href="#info"/></svg><span>Демонстрационный расчёт. Тарифы LIMS FIN пока не подтверждены.</span></p>
+ <a class="btn wide apply" target="_blank" rel="noopener" href="https://lims-fin.netlify.app/apply" id="apply" title="Откроется кабинет LIMS FIN. Параметры нужно указать повторно.">Подать заявку</a>
+ <div class="links"><a href="tel:+79659585994"><svg><use href="#phone"/></svg>+7 965 958-59-94</a><a id="whatsapp" target="_blank" rel="noopener" href="https://wa.me/79659585994"><svg><use href="#chat"/></svg>Обсудить в WhatsApp</a></div>
+ </div>
+ </aside>
+ </div>
+</section>
+</div>
+<section class="block" id="structure"><div class="wrap"><h2>Что входит в расчёт</h2>
+<div class="breakdown"><div class="chart">
+ <div id="ring"><i class="dial" aria-hidden="true"></i><i class="spark" aria-hidden="true"></i><div><span>Цена продажи</span><strong data-value="sale"></strong></div></div>
+ <div class="legend"><span>Стоимость товара</span><span>Наценка</span></div>
+</div><dl id="explain"></dl></div></div></section>
+<section class="block" id="how"><div class="wrap">
+<div class="process"><div><h2>Как это работает</h2>
+<p class="model">Общая схема модели мурабаха</p>
+<p class="intro-text">По модели мурабаха компания покупает выбранный товар и продаёт его вам с открытой наценкой. Цену и график платежей вы согласовываете заранее.</p>
+</div><div class="knot" aria-hidden="true"><i></i><img loading="lazy" src="knot.webp" alt=""></div></div>
+<div class="steps"><div class="connector" aria-hidden="true"></div>
+<article><svg><use href="#tag"/></svg><h3>Выбор товара</h3><p>Вы выбираете товар и сообщаете продавцу его стоимость.</p></article>
+<article><svg><use href="#file"/></svg><h3>Согласование условий</h3><p>Обсуждаете наценку, итоговую цену, взнос и срок рассрочки.</p></article>
+<article><svg><use href="#bag"/></svg><h3>Покупка и продажа</h3><p>Компания приобретает товар и оформляет продажу вам по согласованной цене.</p></article>
+<article><svg><use href="#calendar"/></svg><h3>Оплата по графику</h3><p>Вы вносите платежи в сроки, указанные в договоре.</p></article>
+</div><p class="note">Уточните порядок сделки у LIMS FIN. Сам расчёт не подтверждает соответствие сделки шариату.</p></div></section>
+<section class="block" id="faq"><div class="wrap"><div class="faq-title"><h2>Вопросы и ответы</h2>
+<div class="medallion" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div></div>
+<div class="questions">
+<details><summary><span>Что такое торговая наценка?</span></summary><p>Это сумма, которую компания добавляет к цене покупки товара. В расчёте она указывается один раз за всю сделку.</p></details>
+<details><summary><span>Как считается первоначальный взнос?</span></summary><p>По умолчанию взнос равен 25 % стоимости товара и вычитается до расчёта наценки. Введите другую сумму в рублях или процентах. После ручного ввода при изменении срока или цены сохранится сумма взноса в рублях.</p></details>
+<details><summary><span>Как срок влияет на расчёт?</span></summary><p>Наценка начисляется на оставшуюся сумму после вычета первоначального взноса по ставке 5 % в месяц (3 мес. — 15 %, 6 мес. — 30 %, 9 мес. — 45 %, 12 мес. — 60 %), кроме 10 месяцев (48 %) и 11 месяцев (50 %). Остаток делится на число месяцев. Разница из-за округления попадает в последний платёж.</p></details>
+<details><summary><span>Из чего складывается итоговая цена?</span></summary><p>К стоимости товара прибавляется торговая наценка. Первоначальный взнос уже входит в эту сумму.</p></details>
+<details><summary><span>Можно ли оплатить досрочно?</span></summary><p>Уточните у продавца условия досрочной оплаты до заключения договора.</p></details>
+<details><summary><span>Какие документы нужны?</span></summary><p>Список документов для оформления сообщит продавец при согласовании сделки.</p></details>
+<details><summary><span>Почему расчёт предварительный?</span></summary><p>В калькуляторе используются демонстрационные ставки и лимиты. Итоговую цену товара, наценку, взнос и график стороны согласуют при оформлении сделки.</p></details>
+<details><summary><span>Как согласовать условия?</span></summary><p>Скопируйте расчёт и обсудите его с продавцом в WhatsApp или по телефону. Чтобы подать заявку, перейдите в <a target="_blank" rel="noopener" href="https://lims-fin.netlify.app/apply">кабинет LIMS FIN</a> и укажите параметры покупки.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#top"><img src="mark.svg" alt="" width="40" height="40">LIMS FIN</a><a href="#calculator">К калькулятору</a><a href="tel:+79659585994">+7 965 958-59-94</a><a href="https://wa.me/79659585994" rel="noopener" target="_blank"><svg><use href="#chat"/></svg> WhatsApp ↗</a></div>
+<div class="outro" aria-hidden="true"><svg class="outro-wordmark" viewBox="0 0 1000 186" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="outro-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a6bcb1"/><stop offset="47%" stop-color="#4e675b"/><stop offset="100%" stop-color="#041b11"/></linearGradient><linearGradient id="outro-sheen" x1="0" y1="0" x2="1" y2="0.12"><stop offset="0%" stop-color="#06b967" stop-opacity="0"/><stop offset="28%" stop-color="#06b967" stop-opacity=".75"/><stop offset="47%" stop-color="#b5f6cf" stop-opacity="1"/><stop offset="56%" stop-color="#42ed86" stop-opacity=".95"/><stop offset="74%" stop-color="#09552b" stop-opacity=".55"/><stop offset="100%" stop-color="#09552b" stop-opacity="0"/></linearGradient><mask id="outro-letters-mask"><path class="letter" d="M0 2H40V145H119V184H0Z"/><path class="letter" d="M139 2H179V184H139Z"/><path class="letter" d="M199 184V2H248L301 100L353 2H392V184H353V74L309 148H286L239 74V184Z"/><path class="letter" d="M551 59H510C508 45 499 37 481 37C465 37 458 44 458 53C458 64 468 68 498 75C534 83 553 97 553 129C553 164 525 186 483 186C442 186 416 165 415 126H456C459 142 468 149 485 149C501 149 511 143 511 132C511 122 502 118 474 112C439 104 417 91 417 57C417 24 443 0 482 0C521 0 549 22 551 59Z"/><path class="letter" d="M642 184V2H761V42H682V79H747V118H682V184Z"/><path class="letter" d="M781 2H821V184H781Z"/><path class="letter" d="M841 184V2H881L960 112V2H1000V184H960L881 75V184Z"/></mask></defs><g class="outro-letters"><path class="letter" d="M0 2H40V145H119V184H0Z"/><path class="letter" d="M139 2H179V184H139Z"/><path class="letter" d="M199 184V2H248L301 100L353 2H392V184H353V74L309 148H286L239 74V184Z"/><path class="letter" d="M551 59H510C508 45 499 37 481 37C465 37 458 44 458 53C458 64 468 68 498 75C534 83 553 97 553 129C553 164 525 186 483 186C442 186 416 165 415 126H456C459 142 468 149 485 149C501 149 511 143 511 132C511 122 502 118 474 112C439 104 417 91 417 57C417 24 443 0 482 0C521 0 549 22 551 59Z"/><path class="letter" d="M642 184V2H761V42H682V79H747V118H682V184Z"/><path class="letter" d="M781 2H821V184H781Z"/><path class="letter" d="M841 184V2H881L960 112V2H1000V184H960L881 75V184Z"/></g><g mask="url(#outro-letters-mask)"><rect class="sheen" x="-520" y="-40" width="520" height="266" fill="url(#outro-sheen)"/></g></svg><div class="rays"></div></div></footer>
+<dialog id="schedule" aria-labelledby="schedule-title"><div class="row modal-head"><h3 id="schedule-title">График платежей</h3><button class="round" data-close aria-label="Закрыть">×</button></div>
+<div class="paper"></div><div class="modal-foot"><button class="btn" data-copy><svg><use href="#copy"/></svg>Скопировать</button><button class="btn primary" data-print><svg><use href="#printer"/></svg>Печать / PDF</button></div></dialog>
+<dialog id="fallback"><div class="row modal-head"><h3>Скопируйте текст расчёта</h3><button class="round" data-close aria-label="Закрыть">×</button></div><textarea readonly></textarea></dialog>
+<div id="toast" role="status"></div><div class="print-only"></div>
+<noscript>Для расчёта включите JavaScript в браузере.</noscript>
+</body></html>
